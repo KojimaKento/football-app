@@ -1,0 +1,16 @@
+# 開発用Dockerfile（ホットリロード有効）
+FROM node:20-alpine
+
+WORKDIR /app
+
+# package.jsonをコピー
+COPY package*.json ./
+
+# 依存関係をインストール
+RUN npm install
+
+# ポート5173を公開（Viteのデフォルト）
+EXPOSE 5173
+
+# 開発サーバーを起動
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]

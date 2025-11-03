@@ -1,0 +1,32 @@
+.league-selector {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 30px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.league-btn {
+  padding: 12px 25px;
+  background: #1a1f3a;
+  border: 2px solid #2d3561;
+  color: #fff;
+  border-radius: 25px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s;
+  font-size: 1em;
+}
+
+.league-btn:hover,
+.league-btn.active {
+  background: #00ff88;
+  color: #0a0e27;
+  border-color: #00ff88;
+}
+
+@media (max-width: 768px) {
+  .league-selector {
+    flex-wrap: nowrap;
+  }
+}

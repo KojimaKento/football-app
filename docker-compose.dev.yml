@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  # PostgreSQLデータベース（本番と同じ）
+  postgres:
+    image: postgres:16-alpine
+    container_name: football_postgres_dev
+    environment:
+      POSTGRES_USER: football_user
+      POSTGRES_PASSWORD: football_pass
+      POSTGRES_DB: football_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U football_user -d football_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - football_network
+
+  # FastAPIバックエンド（本番と同じ）
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: football_backend_dev
+    environment:
+      DATABASE_URL: postgresql://football_user:football_pass@postgres:5432/football_db
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+    networks:
+      - football_network
+    restart: unless-stopped
+
+  # 開発用フロントエンド（ホットリロード有効）
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: football_frontend_dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    networks:
+      - football_network
+    stdin_open: true
+    tty: true
+
+volumes:
+  postgres_data_dev:
+    driver: local
+
+networks:
+  football_network:
+    driver: bridge

@@ -1,0 +1,143 @@
+.standings-container {
+  background: #141829;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid #2d3561;
+}
+
+.standings-header {
+  background: linear-gradient(90deg, #1a1f3a 0%, #2d3561 100%);
+  padding: 25px;
+  border-bottom: 3px solid #00ff88;
+}
+
+.standings-title {
+  font-size: 1.8em;
+  margin-bottom: 5px;
+}
+
+.standings-subtitle {
+  color: #888;
+  font-size: 0.9em;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #1a1f3a;
+}
+
+th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 600;
+  color: #00ff88;
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+td {
+  padding: 18px 15px;
+  border-bottom: 1px solid #1a1f3a;
+}
+
+tbody tr {
+  transition: all 0.3s;
+}
+
+tbody tr:hover {
+  background: #1a1f3a;
+  transform: translateX(5px);
+}
+
+.rank-cell {
+  font-weight: bold;
+  font-size: 1.2em;
+  color: #00ff88;
+  width: 60px;
+}
+
+.team-cell {
+  font-weight: 500;
+  font-size: 1.05em;
+}
+
+.stat-cell {
+  text-align: center;
+  color: #aaa;
+}
+
+.points-cell {
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.2em;
+  color: #00d4ff;
+}
+
+/* .top-3 {
+  background: rgba(0, 255, 136, 0.05);
+}
+
+.top-4 {
+  background: rgba(0, 212, 255, 0.05);
+} */
+
+.champions-league {
+  background: rgba(0, 255, 136, 0.05);
+}
+
+.relegation {
+  background: rgba(255, 0, 100, 0.05);
+}
+
+@media (max-width: 768px) {
+  table {
+    font-size: 14px;
+  }
+
+  th,
+  td {
+    padding: 10px 8px;
+  }
+}
+
+/* 凡例のスタイル */
+.legend {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 20px 25px;
+  font-size: 0.9em;
+  border-top: 1px solid #1a1f3a;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+}
+
+.champions-league-box {
+  background: rgba(0, 255, 136, 0.2);
+}
+
+.relegation-box {
+  background: rgba(255, 0, 100, 0.2);
+}
+
+@media (max-width: 768px) {
+  .legend {
+    padding: 15px 20px;
+    font-size: 0.85em;
+  }
+}
